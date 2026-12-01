@@ -1,0 +1,268 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%Diffraction
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Diffraction}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Notation and conventions}
+Consider a monochromatic scalar field $U(x,y,z)$ in a homogeneous, isotropic, source-free medium with refractive index $n$. The wavelength in the medium is
+\begin{equation}
+    \lambda = \frac{\lambda_0}{n}, \qquad k=\frac{2\pi}{\lambda},
+\end{equation}
+where $\lambda_0$ is the wavelength in vacuum. Throughout this document, we use the phasor convention for which a plane wave propagating along $+z$ is written as $e^{+jkz}$.
+
+
+\paragraph{Two-dimensional Fourier transform.}
+We adopt the convention
+\begin{align}
+    \widetilde{U}(f_x,f_y)
+    &=\mathcal{F}\{U(x,y)\}\\
+    &=\iint_{-\infty}^{+\infty} U(x,y)
+    e^{-j2\pi(f_xx+f_yy)}\,dx\,dy,
+\end{align}
+and the inverse transform
+\begin{equation}
+    U(x,y)=\iint_{-\infty}^{+\infty}\widetilde{U}(f_x,f_y)
+    e^{j2\pi(f_xx+f_yy)}\,df_x\,df_y.
+\end{equation}
+
+\section{Rayleigh--Sommerfeld propagation}
+
+\subsection{Helmholtz equation and Green's function}
+In a homogeneous medium, a monochromatic field satisfies the Helmholtz equation
+\begin{equation}
+    \nabla^2 U + k^2 U=0.
+\end{equation}
+The outgoing-wave Green's function, with the time-harmonic convention adopted here, is
+\begin{equation}
+    G(\rvec,\rvec')=\frac{e^{jkr}}{r},
+\end{equation}
+where $r=|\rvec-\rvec'|$. Constructing the integral solution using Green's theorem leads to the Rayleigh--Sommerfeld formulations, which express the field in a half-space in terms of the field known on a plane.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{fig/geo_diffraction.pdf}
+    \caption{Geometry for the diffraction.}
+    \label{fig:geo_diffraction}
+\end{figure}
+%
+\subsection{Rayleigh--Sommerfeld integral}
+Let the field $U(P_1)$ be known on the plane $z=0$ (Fig.~\ref{fig:geo_diffraction}). One form of the scalar propagation integral is
+\begin{equation}
+    U(P_0)=\iint U(P_1)\,h_{\mathrm{RS}}(P_0,P_1;z)\,dS,
+\end{equation}
+with kernel
+\begin{equation}
+    h_{\mathrm{RS}}(P_0,P_1;z)
+    =-\frac{1}{2\pi}
+    \left(jk-\frac{1}{r_{01}}\right)\frac{e^{jkr_{01}}}{r_{01}}
+    \cos\vartheta,
+    \label{eq:RS_1}
+\end{equation}
+where, in cartesian coordinates:
+\begin{equation}
+    r_{01}=\sqrt{(x-x_1)^2+(y-y_1)^2+z^2}
+\end{equation}
+and
+\begin{equation}
+    \cos\vartheta=\frac{z}{r_{01}}.
+\end{equation}
+This expression retains the radial dependence of the spherical-wave Green's function and the obliquity factor $\cos\vartheta$ which modulates the amplitude of the spherical wave depending on the direction.
+
+A simplified version of \eqref{eq:RS_1}, valid when $r_{01}\gg\lambda$ is:
+\begin{equation}
+    h_{\mathrm{RS}}(P_0,P_1;z)
+    =\frac{1}{j\lambda}
+    \frac{e^{jkr_{01}}}{r}
+    \cos\vartheta.
+    \label{eq:RS_2}
+\end{equation}
+
+
+\subsection{Interpretation as a convolution}
+Since the kernel depends on the transverse coordinates only through the differences $(x-x_1)$ and $(y-y_1)$, propagation is a two-dimensional convolution:
+\begin{equation}
+    U(x,y,z)=U_0(x,y)*h_{\mathrm{RS}}(x,y;z),
+\end{equation}
+where $U_0(x,y)=U(x,y,0)$ is the field at the plane $z=0$.
+The convolution is defined over the transverse plane:
+\begin{equation}
+    (U_0*h)(x,y)=\iint U_0(x_1,y_1)h(x-x_1,y-y_1)\,dx_1\,dy_1.
+\end{equation}
+
+\section{Angular spectrum propagation}
+The field on the plane $z=0$ can be decomposed into transverse spectral components. Each component has spatial frequencies $(f_x,f_y)$ and longitudinal wave number
+\begin{equation}
+    k_z=\sqrt{k^2-(2\pi f_x)^2-(2\pi f_y)^2},
+\end{equation}
+where the branch is selected so that propagating waves travel in the $+z$ direction and evanescent components decay for $z>0$. Exact free-space propagation is therefore given by
+\begin{equation}
+    U(x,y,z)=\mathcal{F}^{-1}\left\{
+    \widetilde{U}_0(f_x,f_y)e^{jk_z z}
+    \right\}.
+\end{equation}
+The transfer function is explicitly
+\begin{equation}
+    H_{\mathrm{FS}}(f_x,f_y;z)=
+    \exp\!\left[jz\sqrt{k^2-(2\pi f_x)^2-(2\pi f_y)^2}\right].
+\end{equation}
+This formulation is known as the \textbf{angular spectrum} method. 
+
+For \textit{propagating components}, $k_z$ is real, thus $k_x$ and $k_y$ must satisfy the condition
+\begin{equation}
+    \sqrt{k_x^2+k_y^2}\leq k \Rightarrow
+    \sqrt{f_x^2 + f_y^2} \leq \frac{1}{\lambda}.
+\end{equation}
+
+For \textit{evanescent components}, $k_z$ is imaginary and the propagation factor describes exponential decay.
+
+It can be demonstrated (Weyl's decomposition) that:
+\begin{equation}
+    \mathcal{F}\left\{h_{\mathrm{RS}}(x,y;z)\right\}=H_{\mathrm{FS}}(f_x,f_y;z),
+\end{equation}
+thus showing that the description in terms of secondary spherical wavelets \eqref{eq:RS_1} and plane-waves are equivalent.
+\section{Fresnel approximation}
+
+\subsection{Paraxial approximation of the spherical kernel}
+Define
+\begin{equation}
+    \rho^2=(x-x_1)^2+(y-y_1)^2, \qquad
+    r=\sqrt{z^2+\rho^2}.
+\end{equation}
+For $\rho\ll z$, the binomial expansion gives
+\begin{equation}
+    r=z\sqrt{1+\frac{\rho^2}{z^2}}
+    \simeq z+\frac{\rho^2}{2z},
+\end{equation}
+\begin{equation}
+    \frac{1}{r}\simeq\frac{1}{z}, \qquad \cos\vartheta=\frac{z}{r}\simeq 1.
+\end{equation}
+Substituting these approximations into the propagation kernel yields the Fresnel integral. We observe that the second term of the binomial expansion is retained only in the phase term of \eqref{eq:RS_2} because, due to the periodicity $2\pi$ and to the high value of $k$ for the wavelengths in the optical region, the error in neglecting it would be very high.
+
+
+\subsection{Fresnel integral form}
+\begin{equation}
+\boxed{
+    U(x,y,z)=\frac{e^{jkz}}{j\lambda z}
+    \iint U(x_1,y_1)
+    \exp\!\left\{\frac{jk}{2z}\left[(x-x_1)^2+(y-y_1)^2\right]\right\}
+    dx_1\,dy_1
+}
+\end{equation}
+The Fresnel kernel is thus
+\begin{equation}
+    h_F(x,y;z)=\frac{e^{jkz}}{j\lambda z}
+    \exp\!\left[\frac{jk}{2z}(x^2+y^2)\right],
+\end{equation}
+and propagation can be written as a convolution:
+\begin{equation}
+    U(x,y,z)=U_0(x,y)*h_F(x,y;z).
+\end{equation}
+
+\subsection{Fresnel scaled Fourier-transform form}
+Expanding the squared terms in the Fresnel integral,
+\begin{align}
+    (x-x_1)^2+(y-y_1)^2
+    &=x^2+y^2+x_1^2+y_1^2-2(xx_1+yy_1),
+\end{align}
+we obtain
+\begin{equation}
+\boxed{
+\begin{aligned}
+U(x,y,z)=&\frac{e^{jkz}}{j\lambda z}
+ e^{j\frac{k}{2z}(x^2+y^2)}\\
+&\times\mathcal{F}\!\left\{
+U_0(x_1,y_1)e^{j\frac{k}{2z}(x_1^2+y_1^2)}
+\right\}\Big\rvert_{\substack{f_x = \frac{x}{\lambda z} \\ f_y = \frac{y}{\lambda z}}}
+\end{aligned}}
+\end{equation}
+This expression shows that, apart from quadratic phase factors, the propagated field is a Fourier transform of the input field with a quadratic phase applied before the transform.
+
+\subsection{Fresnel transfer-function (Fourier) form}
+The Fourier transform of the Fresnel kernel leads to the transfer function
+\begin{equation}
+    H_F(f_x,f_y;z)=e^{jkz}\exp\!\left[-j\pi\lambda z(f_x^2+f_y^2)\right].
+\end{equation}
+Therefore,
+\begin{equation}
+\boxed{
+    U(x,y,z)=\mathcal{F}^{-1}\!\left\{
+    \widetilde{U}_0(f_x,f_y)H_F(f_x,f_y;z)
+    \right\}.
+}
+\end{equation}
+
+
+
+
+\section{Fraunhofer approximation}
+
+\subsection{Far-field limit}
+In the Fraunhofer regime, in addition to the paraxial approximation, the quadratic phase term across the input plane can be neglected:
+\begin{equation}
+    \exp\!\left[j\frac{k}{2z}(x_1^2+y_1^2)\right]\simeq 1.
+\end{equation}
+This happens when:
+\begin{equation}
+    \frac{k}{2z}(x_1^2+y_1^2)\ll1 \Rightarrow
+    z\gg\frac{\pi}{\lambda}\left(x_1^2 + y_2^2\right)_{\mathrm{MAX}}
+    \label{eq:Fraunhofer_approx}
+\end{equation}
+The Fresnel integral then becomes
+\begin{equation}
+\boxed{
+\begin{aligned}
+U(x,y,z)=\frac{e^{jkz}}{j\lambda z}
+ e^{j\frac{k}{2z}(x^2+y^2)}\times
+\widetilde{U}_0\!\left(\frac{x}{\lambda z},\frac{y}{\lambda z}\right).
+\end{aligned}}
+\end{equation}
+The field in the observation plane is therefore proportional to the Fourier transform of the input-plane field, evaluated at the spatial frequencies
+\begin{equation}
+    f_x=\frac{x}{\lambda z}, \qquad f_y=\frac{y}{\lambda z}.
+\end{equation}
+The quadratic phase in the observation plane remains in the complete Fraunhofer expression, but it does not affect the intensity:
+\begin{equation}
+    I_{\mathrm{Fr}}(x,y,z)=|U(x,y,z)|^2
+    \propto \left|\widetilde{U}_0\!\left(\frac{x}{\lambda z},\frac{y}{\lambda z}\right)\right|^2.
+\end{equation}
+
+\subsection{Approximate validity condition}
+We observe that in both the Fresnel and Fraunhofer approximations the key point is the quadratic phase factor. If we define $A$ as a characteristic transverse dimension of the aperture, condition \eqref{eq:Fraunhofer_approx} becomes
+\begin{equation}
+    \frac{A^2}{\lambda z}\ll 1.
+\end{equation}
+The quantity $N_F=\frac{A^2}{\lambda z}$ is defined \textbf{Fresnel number} and allows to distinguish the near-field and the far-field regime of the light propagation. The maximum variation of the quadratic phase factor can be approximated as
+\begin{equation}
+    \exp\!\left[j\pi N_F\right],
+\end{equation}
+showing that the Fresnel number counts the maximum number of $\pi$ changes in the phase of the field when the aperture is observed at a distance $z$ and the point scans the aperture from the center to the edges. A high number of $\pi$ changes means many changes between constructive and destructive interference, thus explaining the fringes observed near the aperture.
+
+When $N_F\ll1$ there are no $\pi$ changes in the phase and the propagation enters in the far-field region, well described by the Fraunhofer approximation.
+
+
+\section{Summary of formulations}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{5cm}|p{10cm}|}
+\hline
+\textbf{Rayleigh--Sommerfeld} & Integral with spherical kernel and geometrical factors; reference scalar formulation. \\
+\hline
+\textbf{Angular spectrum} & $U(z)=\mathcal{F}^{-1}\{\widetilde U_0 e^{jk_z z}\}$; exact propagation in the spatial-frequency domain. \\
+\hline
+\textbf{Fresnel ($N_F>1$)} & Paraxial , near-field; convolution integral, Fourier transfer function, or scaled Fourier transform. \\
+\hline
+\textbf{Fraunhofer ($N_F<1$)} & Far-field limit of Fresnel propagation; field proportional to the Fourier transform of the input field. \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{fig/} \\[0.5cm]
+    \includegraphics[width=0.8\textwidth]{immagine2.png}
+    \caption{Didascalia unica per le immagini impilate.}
+    \label{fig:impilate}
+\end{figure}
