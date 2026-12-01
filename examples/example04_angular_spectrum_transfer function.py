@@ -65,7 +65,7 @@ txt = fig.text(
 def update(i):
     ax1.clear()
     ax2.clear()
-    z = dz * i
+    z = dz * (i + 1)
 
     # -------------------------------------------------------------------------
     # Display propagator transfer function
@@ -80,6 +80,10 @@ def update(i):
 
     txt.set_text(rf"$z = {z / wavelength:.2f}\,\lambda$")
     plt.tight_layout()
+    # Export figure for the handbook
+    # OUTPUT_FILE = "../docs/handbook/fig/H_FreeSpace"
+    # fig.savefig(OUTPUT_FILE+str(i)+".pdf", bbox_inches="tight")
+    # fig.savefig(OUTPUT_FILE+str(i)+".png", dpi=300, bbox_inches="tight")
 
 ani = FuncAnimation(fig, update, frames=20, interval=5, repeat=True)
 

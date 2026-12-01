@@ -51,19 +51,19 @@ grid = Grid(Nx, Ny, dx, dy)
 field = Field(grid, wavelength)
 
 # Abbe-Porter grating
-# field.U *= abbe_porter_grating(grid,
-#                                period_x=period,
-#                                period_y=period,
-#                                line_width_x=line_width,
-#                                line_width_y=line_width,)
-# field.U*= rectangular_aperture(
-#     grid,
-#     width=2e-3,
-#     height=2e-3,
-#     x0 = 0,
-#     y0 = 0)
+field.U *= abbe_porter_grating(grid,
+                               period_x=period,
+                               period_y=period,
+                               line_width_x=line_width,
+                               line_width_y=line_width,)
+field.U*= rectangular_aperture(
+    grid,
+    width=2e-3,
+    height=2e-3,
+    x0 = 0,
+    y0 = 0)
 # Binary mask
-field.U *= binary_mask(grid,"../physical_optics/objects/F_mask_8x8.txt",dx,size=1024)
+# field.U *= binary_mask(grid,"../physical_optics/objects/F_mask_8x8.txt",dx,size=1024)
 
 # -------------------------------------------------------------------------
 # Fresnel propagation: from object to image
@@ -72,11 +72,11 @@ field_1 = fresnel.propagate(field, 2*f)
 field_1.U *= thin_lens(grid,wavelength,f)
 field_1 = fresnel.propagate(field_1, f)
 field_2 = field_1.copy()
-# field_2.U *= vertical_slit(
-#     grid,
-#     width=10e-6,
-#     x0 = 0,
-#     )
+field_2.U *= vertical_slit(
+    grid,
+    width=10e-6,
+    x0 = 0,
+    )
 field_3 = field_2.copy()
 field_3 = fresnel.propagate(field_3, f)
 

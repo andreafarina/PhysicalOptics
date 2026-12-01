@@ -50,20 +50,20 @@ grid = Grid(Nx, Ny, dx, dy)
 field = Field(grid, wavelength)
 
 # Abbe-Porter grating
-field.U *= abbe_porter_grating(grid,
-                               period_x=period,
-                               period_y=period,
-                               line_width_x=line_width,
-                               line_width_y=line_width,)
-field.U*= rectangular_aperture(
-    grid,
-    width=2e-3,
-    height=2e-3,
-    x0 = 0,
-    y0 = 0)
+# field.U *= abbe_porter_grating(grid,
+#                                period_x=period,
+#                                period_y=period,
+#                                line_width_x=line_width,
+#                                line_width_y=line_width,)
+# field.U*= rectangular_aperture(
+#     grid,
+#     width=2e-3,
+#     height=2e-3,
+#     x0 = 0,
+#     y0 = 0)
 
 # Binary mask
-# field.U *= binary_mask(grid,"../physical_optics/objects/F_mask_8x8.txt",dx,size=1024)
+field.U *= binary_mask(grid,"../physical_optics/objects/F_mask_8x8.txt",dx,size=1024)
 
 # -------------------------------------------------------------------------
 # Fresnel propagation to the first Fourier plane: f-->f
