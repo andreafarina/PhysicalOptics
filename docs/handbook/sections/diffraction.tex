@@ -107,6 +107,7 @@ The transfer function is explicitly
 \begin{equation}
     H_{\mathrm{FS}}(f_x,f_y;z)=
     \exp\!\left[jz\sqrt{k^2-(2\pi f_x)^2-(2\pi f_y)^2}\right].
+    \label{eq:H_FS}
 \end{equation}
 This formulation is known as the \textbf{angular spectrum} method. 
 
@@ -116,7 +117,7 @@ For \textit{propagating components}, $k_z$ is real, thus $k_x$ and $k_y$ must sa
     \sqrt{f_x^2 + f_y^2} \leq \frac{1}{\lambda}.
 \end{equation}
 
-For \textit{evanescent components}, $k_z$ is imaginary and the propagation factor describes exponential decay.
+For \textit{evanescent components}, $k_z$ is imaginary and the propagation factor describes exponential decay (Fig.~\ref{fig:H_freespace}).
 
 It can be demonstrated (Weyl's decomposition) that:
 \begin{equation}
@@ -183,7 +184,7 @@ This expression shows that, apart from quadratic phase factors, the propagated f
 \subsection{Fresnel transfer-function (Fourier) form}
 The Fourier transform of the Fresnel kernel leads to the transfer function
 \begin{equation}
-    H_F(f_x,f_y;z)=e^{jkz}\exp\!\left[-j\pi\lambda z(f_x^2+f_y^2)\right].
+    H_F(f_x,f_y;z)=e^{jkz}\exp\!\left[-j\pi\lambda z(f_x^2+f_y^2)\right]. \label{eq:H_Fresnel}
 \end{equation}
 Therefore,
 \begin{equation}
@@ -193,7 +194,20 @@ Therefore,
     \right\}.
 }
 \end{equation}
-
+Equation~\eqref{eq:H_Fresnel} can be also derived by Eq.~\eqref{eq:H_FS} by applying a binomial expansion of the expression of $k_z = \sqrt{k^2-(2\pi f_x)^2-(2\pi f_y)^2}$, remembering that $k_x = 2\pi f_x$ and $k_y=2\pi f_y$ are the components of the $\mathbf{k}$ vector in the $x$ and $y$ direction, respectively. Considering a paraxial approximation
+\begin{equation}
+    \frac{k_x}{k}\ll1, \quad \frac{k_y}{k}\ll1,
+\end{equation}
+we obtain:
+\begin{equation}
+\begin{aligned}
+    k_z= &
+    k\sqrt{1-\left(\frac{k_x}{k}\right)^2-\left(\frac{k_y}{k}\right)^2}\simeq
+    k-\frac{k}{2}\left[\left(\frac{k_x}{k}\right)^2-\left(\frac{k_y}{k}\right)^2\right]=\\
+    &=k-\frac{k}{2}\left[\left(\lambda f_x\right)^2-\left(\lambda f_y\right)^2\right]=
+    k-\pi\lambda z\left(f_x^2 + f_y^2\right).
+\end{aligned}
+\end{equation}
 
 
 
@@ -240,7 +254,7 @@ The quantity $N_F=\frac{A^2}{\lambda z}$ is defined \textbf{Fresnel number} and 
 \end{equation}
 showing that the Fresnel number counts the maximum number of $\pi$ changes in the phase of the field when the aperture is observed at a distance $z$ and the point scans the aperture from the center to the edges. A high number of $\pi$ changes means many changes between constructive and destructive interference, thus explaining the fringes observed near the aperture.
 
-When $N_F\ll1$ there are no $\pi$ changes in the phase and the propagation enters in the far-field region, well described by the Fraunhofer approximation.
+When $N_F\ll1$ there are no $\pi$ changes in the phase and the propagation enters in the far-field region, well described by the Fraunhofer approximation (See Fig.~\ref{fig:Fresnel_rect}).
 
 
 \section{Summary of formulations}
@@ -261,8 +275,16 @@ When $N_F\ll1$ there are no $\pi$ changes in the phase and the propagation enter
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{fig/} \\[0.5cm]
-    \includegraphics[width=0.8\textwidth]{immagine2.png}
-    \caption{Didascalia unica per le immagini impilate.}
-    \label{fig:impilate}
+    \includegraphics[width=0.8\textwidth]{fig/H_FreeSpace1.pdf} \\[0.5cm]
+    \includegraphics[width=0.8\textwidth]{fig/H_FreeSpace18.pdf}
+    \caption{Plot of the free-space transfer function $H_{FS}$, Eq.~ \eqref{eq:H_FS} at two distances. It is possible to note that after a distance of the order os some wavelengths the exponential decay due to the evanescent waves disappears.}
+    \label{fig:H_freespace}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{fig/Fresnel_Nf100.pdf} \\[0.5cm]
+    \includegraphics[width=0.8\textwidth]{fig/Fresnel_Nf1.pdf}\\[0.5cm]
+    \includegraphics[width=0.8\textwidth]{docs/handbook/fig/Fresnel_Nf03.pdf}
+    \caption{Simulation of Fresnel propagation from a rectangular aperture at different Fresnel numbers. From top to bottom: $N_f=100, 1, 0.3$. Abscissa represents the normalized coordinate $x/L$ where $L$ is the width of the aperture.}
+    \label{fig:Fresnel_rect}
 \end{figure}
