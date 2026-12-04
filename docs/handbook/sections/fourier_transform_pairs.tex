@@ -20,7 +20,7 @@ f(x,y)\xleftrightarrow{\ \FT\ }F(\fx,\fy).
 \toprule
 Function $f(x,y)$ & Fourier Transform $F(\fx,\fy)$ & Notes\\
 \midrule
-
+\\
 $\displaystyle
 1
 $
@@ -31,7 +31,7 @@ $
 &
 Constant
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \delta(x)\delta(y)
@@ -43,7 +43,7 @@ $
 &
 Dirac delta
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \rect\!\left(\frac{x}{a}\right)
@@ -57,7 +57,7 @@ $
 &
 Rectangular aperture
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \tri\left(\frac{x}{a}\right)\tri\left(\frac{x}{b}\right)
@@ -69,7 +69,7 @@ $
 &
 Triangle
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 e^{-\pi(x^2/a^2+y^2/b^2)}
@@ -81,7 +81,7 @@ e^{-\pi(a^2\fx^2+b^2\fy^2)}
 $
 &
 Gaussian
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \comb(ax)\comb(by)
@@ -93,7 +93,21 @@ $
 &
 Dirac comb
 
-\\[0.5cm]
+\\[0.7cm]
+
+$\displaystyle
+\sum_{n,m=-\infty}^{+\infty}\!\!\!\!
+g(x-np,y-mq)
+$
+&
+$\displaystyle
+\frac{1}{|pq|}\sum_{n,m=-\infty}^{+\infty}\!\!\!\!
+G\left(f_x-\frac{n}{p},f_y-\frac{m}{q}\right)
+$
+&
+Periodic extension
+
+\\[0.7cm]
 
 $\displaystyle
 e^{\iu 2\pi(f_{0x}x+f_{0y}y)}
@@ -106,7 +120,7 @@ $
 &
 Plane wave
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \circf\left(\frac{r}{R}\right)
@@ -118,7 +132,7 @@ $
 &
 Circular aperture
 
-\\
+\\[0.5cm]
 
 \bottomrule
 \end{tabular}
@@ -149,7 +163,7 @@ the corresponding transform pairs are
 \toprule
 Function $f(x,y)$ & Fourier Transform $F(\kx,\ky)$ & Notes\\
 \midrule
-
+\\
 $\displaystyle
 1
 $
@@ -160,7 +174,7 @@ $
 &
 Constant
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \delta(x)\delta(y)
@@ -172,7 +186,7 @@ $
 &
 Dirac delta
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \rect\!\left(\frac{x}{a}\right)
@@ -187,7 +201,7 @@ $
 &
 Rectangular aperture
 
-\\[0.5cm]
+\\[0.7cm]
 
 $\displaystyle
 \tri\left(\frac{x}{a}\right)\tri\left(\frac{x}{b}\right)
@@ -200,7 +214,7 @@ $
 &
 Triangle
 
-\\[0.5cm]
+\\[0.7cm]
 
 $\displaystyle
 e^{-\pi(x^2/a^2+y^2/b^2)}
@@ -212,7 +226,7 @@ e^{-\frac{1}{4\pi}(a^2\kx^2+b^2\ky^2)}
 $
 &
 Gaussian
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \comb(ax)\comb(by)
@@ -223,8 +237,22 @@ $\displaystyle
 $
 &
 Dirac comb
+\\[0.8cm]
 
-\\[0.5cm]
+$\displaystyle
+\sum_{n,m=-\infty}^{+\infty}\!\!\!\!
+g(x-np,y-mq)
+$
+&
+$\displaystyle
+\frac{(2\pi)^2}{|pq|}\sum_{n,m=-\infty}^{+\infty}\!\!\!\!
+G\left(k_x-\frac{2\pi n}{p},k_y-\frac{2\pi m}{q}\right)
+$
+&
+Periodic extension
+
+\\[0.8cm]
+
 $\displaystyle
 e^{\iu(k_{0x}x+k_{0y}y)}
 $
@@ -237,7 +265,7 @@ $
 &
 Plane wave
 
-\\[0.5cm]
+\\[0.6cm]
 
 $\displaystyle
 \circf\left(\frac{r}{R}\right)
@@ -248,7 +276,7 @@ $\displaystyle
 $
 &
 Circular aperture
-\\
+\\[0.5cm]
 
 \bottomrule
 \end{tabular}
