@@ -182,14 +182,22 @@ $
 \\[0.6cm]
 
 Cross-correlation &
+
 $\displaystyle
+\begin{aligned}
 (f\star g)(x,y)
-=
+&=
 \iint
 f^{*}(\xi,\eta)\,
 g(\xi+x,\eta + y)\,
+d\xi\,d\eta\\
+&=\iint
+f^{*}(\xi-x,\eta-y)\,
+g(\xi,\eta)\,
 d\xi\,d\eta
+\end{aligned}
 $
+
 \\
 \bottomrule
 \end{tabular}
