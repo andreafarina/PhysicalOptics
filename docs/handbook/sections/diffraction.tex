@@ -177,7 +177,7 @@ U(x,y,z)=&\frac{e^{jkz}}{j\lambda z}
 &\times\mathcal{F}\!\left\{
 U_0(x_1,y_1)e^{j\frac{k}{2z}(x_1^2+y_1^2)}
 \right\}\Big\rvert_{\substack{f_x = \frac{x}{\lambda z} \\ f_y = \frac{y}{\lambda z}}}
-\end{aligned}}
+\end{aligned}}\label{eq:Fresnel2}
 \end{equation}
 This expression shows that, apart from quadratic phase factors, the propagated field is a Fourier transform of the input field with a quadratic phase applied before the transform.
 
@@ -191,7 +191,7 @@ Therefore,
 \boxed{
     U(x,y,z)=\mathcal{F}^{-1}\!\left\{
     \widetilde{U}_0(f_x,f_y)H_F(f_x,f_y;z)
-    \right\}.
+    \right\}.\label{eq:FresnelH}
 }
 \end{equation}
 Equation~\eqref{eq:H_Fresnel} can be also derived by Eq.~\eqref{eq:H_FS} by applying a binomial expansion of the expression of $k_z = \sqrt{k^2-(2\pi f_x)^2-(2\pi f_y)^2}$, remembering that $k_x = 2\pi f_x$ and $k_y=2\pi f_y$ are the components of the $\mathbf{k}$ vector in the $x$ and $y$ direction, respectively. Considering a paraxial approximation
