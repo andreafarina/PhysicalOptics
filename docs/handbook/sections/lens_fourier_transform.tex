@@ -1,0 +1,94 @@
+\chapter{Fourier Transform Formation by a Thin Lens}
+
+\section{Thin-lens model}
+A thin ideal lens of focal length $f$ is represented by its complex amplitude transmission function:
+\begin{equation}
+\boxed{
+    t_{\ell}(x,y)=\exp\!\left[-j\frac{k}{2f}(x^2+y^2)\right].
+    }\label{eq:lens_transmission}
+\end{equation}
+Thus, if $U_{\ell}(x,y)$ is the field immediately before the lens, the field immediately after it is
+\begin{equation}
+    U_{\ell}'(x,y)=U_{\ell}(x,y)t_L(x,y).
+\end{equation}
+The lens changes the phase of the field but, for an ideal lossless lens, does not change its amplitude at the lens plane.
+
+\section{Fourier transform in the back focal plane}
+
+\subsection{Transparency immediately before the lens}
+Let a transparency with complex amplitude transmittance $t_A(x,y)$ be placed immediately before the lens and illuminated by a uniform plane wave of  amplitude $A$. The field at the lens plane is then
+\begin{equation}
+    U_{\ell}(x,y)=At_A(x,y).
+\end{equation}
+Immediately after the lens,
+\begin{equation}
+    U_{\ell}'(x,y)=U_{\ell}(x,y)
+    \exp\!\left[-j\frac{k}{2f}(\xi^2+\eta^2)\right].\label{eq:Ulprime}
+\end{equation}
+We observe the field in the back focal plane, a distance $f$ behind the lens. Applying the Fresnel scaled Fourier-transform propagation, Eq.~\eqref{eq:Fresnel2} from the lens plane to that plane gives
+\begin{align}
+ U_f(x,y) ={}& \frac{e^{jkf}}{j\lambda f}
+ e^{j\frac{k}{2f}(x^2+y^2)}
+ \times\mathcal{F}\!\left\{
+U_{\ell}'(x_1,y_1)e^{j\frac{k}{2f}(x_1^2+y_1^2)}
+\right\}\Big\rvert_{\substack{f_x = \frac{x}{\lambda f} \\ f_y = \frac{y}{\lambda f}}}
+ \label{eq:fresnel_lens_to_focal}
+\end{align}
+After substitution of \eqref{eq:Ulprime}, the quadratic phase term cancels, giving:
+\begin{equation}
+\boxed{
+ U_f(x,y)=\frac{e^{jkf}}{j\lambda f}
+ e^{j\frac{k}{2f}(x^2+y^2)}
+ \widetilde{U}_{\ell}\!\left(\frac{x}{\lambda f},\frac{y}{\lambda f}\right).
+}
+\label{eq:lens_fourier_transform}
+\end{equation}
+Therefore, the complex field in the back focal plane is proportional to the Fourier transform of the field before the lens that, in our case, is the transparency $At_A(x,y)$. 
+The spatial frequencies are mapped onto physical coordinates according to
+\begin{equation}
+    f_x=\frac{x}{\lambda f},\qquad
+    f_y=\frac{y}{\lambda f}.
+\end{equation}
+The multiplicative quadratic phase factor depends on the observation coordinates, but it has unit modulus. Consequently, the intensity distribution is
+\begin{equation}
+\boxed{
+    I_f(x,y)=|U_f(x,y)|^2
+    =\frac{1}{(\lambda f)^2}
+    \left|\widetilde{U}_{\ell}\!\left(\frac{x}{\lambda f},\frac{y}{\lambda f}\right)\right|^2.
+}
+\end{equation}
+
+In case the finite dimension of the lens aperture is considered, we can introduce a \textbf{pupil function} $P(x,y)$ defined as:
+\begin{equation}
+P(x, y) = \begin{cases} 
+1 & \text{if } (x,y) \text{ inside the lens} \\ 
+0 & \text{otherwise} 
+\end{cases}.
+\end{equation}
+The expression of $U_\ell(x,y)$ will be substituted by $U_\ell(x,y) P(x,y)$, thus introducing a convolution in the Fourier domain. Accordingly, $\widetilde{U}_{\ell}$ will be substituted by $\widetilde{U}_{\ell}*\widetilde{P}$, where $\widetilde{P}$ is the Fourier transform of the pupil function in the scaled coordinates. The Fourier transform in the focal plane of the lens will be \emph{blurred} by a convolution kernel given by $\widetilde{P}\left(\frac{x}{\lambda f},\frac{y}{\lambda f}\right)$ that, for example, can be the jinc function represented in Fig.~\ref{fig:circleFourier}.
+
+\section{Transparency at a generic distance \texorpdfstring{$d_o$}{do} from the lens}
+
+\subsection{Field arriving at the lens}
+Now place the transparency in the plane $z=-d_o$, with $d_o>0$, and let its transmittance be $T_a(x,y)$ assuming unit-amplitude normally incident plane-wave illumination. The field immediately before the lens is obtained by Fresnel propagation over the distance $d_o$. Let us ignore, for simplicity, the effect of the pupil function of the lens. In this case, it is convenient to use the formulation \eqref{eq:FresnelH} based on the Fresnel transfer-function. 
+
+Let $F_0(f_x,f_y)=\mathcal{F}\!\left\{t_A(x,y)\right\}$ the Fourier transform of the transparency, the Fourier transform of the field $U_{\ell}(x,y)$ before the lens is given by:
+\begin{equation}
+\boxed{
+    \widetilde{U}_{\ell}=F_0e^{jkz}
+    \exp\!\left\{-j\frac{kd_o}{2}\left[\left(\lambda f_x\right)^2+\left(\lambda f_y\right)^2\right]\right\}.
+    }\label{eq:Ultilde}
+\end{equation}
+
+\subsection{Fourier transform in the back focal plane}
+
+The field in the back focal plane is still given by the Fourier-transform relation of Eq.~\eqref{eq:lens_fourier_transform}, so by a simple substitution of \eqref{eq:Ultilde} we obtain:
+\begin{equation}
+\boxed{
+ U_f(x,y)=\frac{e^{jk\left(f+d_0\right)}}{j\lambda f}
+ e^{j\frac{k}{2f}\left(1-\frac{d_0}{f}\right)(x^2+y^2)}
+ F_0\left(\frac{x}{\lambda f},\frac{y}{\lambda f}\right).
+}
+\label{eq:generic_object_fourier}
+\end{equation}
+In the back focal plane of the lens, the field is a scaled Fourier transform of the transparency multiplied by a quadratic phase factor that depends on $d_0$ and $f$. When $d_0=f$, this quadratic factor cancels, leaving an exact Fourier transform of the transparency. The linear phase term is constant across the $(x,y)$ coordinates, so it does not change the spatial phase profile in the focal plane.
