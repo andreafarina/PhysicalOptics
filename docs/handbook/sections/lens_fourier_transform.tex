@@ -23,7 +23,7 @@ Let a transparency with complex amplitude transmittance $t_A(x,y)$ be placed imm
 Immediately after the lens,
 \begin{equation}
     U_{\ell}'(x,y)=U_{\ell}(x,y)
-    \exp\!\left[-j\frac{k}{2f}(\xi^2+\eta^2)\right].\label{eq:Ulprime}
+    \exp\!\left[-j\frac{k}{2f}(x^2+y^2)\right].\label{eq:Ulprime}
 \end{equation}
 We observe the field in the back focal plane, a distance $f$ behind the lens. Applying the Fresnel scaled Fourier-transform propagation, Eq.~\eqref{eq:Fresnel2} from the lens plane to that plane gives
 \begin{align}
@@ -43,7 +43,7 @@ After substitution of \eqref{eq:Ulprime}, the quadratic phase term cancels, givi
 }
 \label{eq:lens_fourier_transform}
 \end{equation}
-Therefore, the complex field in the back focal plane is proportional to the Fourier transform of the field before the lens that, in our case, is the transparency $At_A(x,y)$. 
+Therefore, the complex field in the back focal plane is \textbf{proportional to the Fourier transform of the field before the lens} that, in our case, is the transparency $At_A(x,y)$. 
 The spatial frequencies are mapped onto physical coordinates according to
 \begin{equation}
     f_x=\frac{x}{\lambda f},\qquad
