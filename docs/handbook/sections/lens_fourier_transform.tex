@@ -16,7 +16,7 @@ The lens changes the phase of the field but, for an ideal lossless lens, does no
 \section{Fourier transform in the back focal plane}
 
 \subsection{Transparency immediately before the lens}
-Let a transparency with complex amplitude transmittance $t_A(x,y)$ be placed immediately before the lens and illuminated by a uniform plane wave of  amplitude $A$. The field at the lens plane is then
+Let a transparency with complex amplitude transmittance $t_A(x,y)$ be placed immediately before the lens (See Fig.~\ref{fig:FourierLens}) and illuminated by a uniform plane wave of  amplitude $A$. The field at the lens plane is then
 \begin{equation}
     U_{\ell}(x,y)=At_A(x,y).
 \end{equation}
@@ -65,12 +65,12 @@ P(x, y) = \begin{cases}
 0 & \text{otherwise} 
 \end{cases}.
 \end{equation}
-The expression of $U_\ell(x,y)$ will be substituted by $U_\ell(x,y) P(x,y)$, thus introducing a convolution in the Fourier domain. Accordingly, $\widetilde{U}_{\ell}$ will be substituted by $\widetilde{U}_{\ell}*\widetilde{P}$, where $\widetilde{P}$ is the Fourier transform of the pupil function in the scaled coordinates. The Fourier transform in the focal plane of the lens will be \emph{blurred} by a convolution kernel given by $\widetilde{P}\left(\frac{x}{\lambda f},\frac{y}{\lambda f}\right)$ that, for example, can be the jinc function represented in Fig.~\ref{fig:circleFourier}.
+The expression of $U_\ell(x,y)$ will be substituted by $U_\ell(x,y) P(x,y)$, thus introducing a convolution in the Fourier domain. Accordingly, $\widetilde{U}_{\ell}$ will be substituted by $\widetilde{U}_{\ell}*\widetilde{P}$, where $\widetilde{P}$ is the Fourier transform of the pupil function in the scaled coordinates. The Fourier transform in the focal plane of the lens will be \emph{blurred} by a convolution kernel given by $\widetilde{P}\left(\frac{x}{\lambda f},\frac{y}{\lambda f}\right)$ that, for example, can be the \textit{jinc} function represented in Fig.~\ref{fig:circleFourier}.
 
 \section{Transparency at a generic distance \texorpdfstring{$d_o$}{do} from the lens}
 
 \subsection{Field arriving at the lens}
-Now place the transparency in the plane $z=-d_o$, with $d_o>0$, and let its transmittance be $T_a(x,y)$ assuming unit-amplitude normally incident plane-wave illumination. The field immediately before the lens is obtained by Fresnel propagation over the distance $d_o$. Let us ignore, for simplicity, the effect of the pupil function of the lens. In this case, it is convenient to use the formulation \eqref{eq:FresnelH} based on the Fresnel transfer-function. 
+Now place the transparency at a distance $d_o$ before the lens (See Fig.~\ref{fig:FourierLens}), and let its transmittance be $t_a(x,y)$ assuming unit-amplitude normally incident plane-wave illumination. The field immediately before the lens is obtained by Fresnel propagation over the distance $d_o$. Let us ignore, for simplicity, the effect of the pupil function of the lens. In this case, it is convenient to use the formulation \eqref{eq:FresnelH} based on the Fresnel transfer-function. 
 
 Let $F_0(f_x,f_y)=\mathcal{F}\!\left\{t_A(x,y)\right\}$ the Fourier transform of the transparency, the Fourier transform of the field $U_{\ell}(x,y)$ before the lens is given by:
 \begin{equation}
@@ -92,3 +92,10 @@ The field in the back focal plane is still given by the Fourier-transform relati
 \label{eq:generic_object_fourier}
 \end{equation}
 In the back focal plane of the lens, the field is a scaled Fourier transform of the transparency multiplied by a quadratic phase factor that depends on $d_0$ and $f$. When $d_0=f$, this quadratic factor cancels, leaving an exact Fourier transform of the transparency. The linear phase term is constant across the $(x,y)$ coordinates, so it does not change the spatial phase profile in the focal plane.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.35\textwidth]{fig/FourierLens1.pdf}
+    \includegraphics[width=0.5\textwidth]{fig/FourierLens2.pdf}
+    \caption{Configurations for the two cases. On the left the transparency immediately before the lens. On the right the transparency at a distance $d_0$ from the lens.}
+    \label{fig:FourierLens}
+\end{figure}
