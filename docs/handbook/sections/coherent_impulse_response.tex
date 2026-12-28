@@ -1,0 +1,337 @@
+\chapter[The Impulse Response of a Positive Thin Lens]{The Impulse Response of a Positive Thin Lens: Coherent Illumination}
+
+\section{Image formation as a linear coherent system}
+
+We consider monochromatic scalar illumination and a positive, aberration-free thin lens of focal length $f$. The object and image planes are located at distances $d_o$ in front of the lens and $d_i$ behind it, respectively. Transverse coordinates are denoted by $(x,y)$. The complex field immediately behind the object is $U_o(x,y)$, while the field in the image plane is $U_i(x,y)$.
+
+Under monochromatic, coherent, illumination, propagation through \textbf{the system is linear in complex field amplitude}. Therefore, the image field can be written as a superposition of the responses to elementary point sources located at $(x_0,y_0)$:
+\begin{equation}
+ U_i(x,y)=\iint_{-\infty}^{\infty}
+ U_o(x_0,y_0)h(x_0,y_0;x,y)\,dx_0\,dy_0 .
+ \label{eq:superposition}
+\end{equation}
+Here $h(x_0,y_0;x,y)$ is the coherent impulse response: the field at $(x,y)$ produced by a unit-amplitude point source located at $(x_0,y_0)$ in the object plane. Specifying $h$ completely specifies the coherent imaging system.
+
+For an ideal image, the impulse response would be concentrated at the geometrical image point. In the notation used below, the desired form is
+\begin{equation}
+ h(x_0,y_0;x,y)\simeq K\,\delta\left(\frac{x}{M}-x_0,\frac{y}{M}-y_0\right),
+ \label{eq:ideal_impulse}
+\end{equation}
+where $K$ is a complex constant and $M$ is the signed transverse magnification. For a single positive lens forming a real image, the image is inverted and $M<0$.
+
+\section{Impulse response of a positive lens}
+
+Referring to Fig.\ref{fig:scheme_lens_impulse_response}, to determine $h$, let the object consist of a unit-amplitude point source at $(x_0,y_0)$. The field incident on the lens is a paraxially diverging spherical wave. Fresnel propagation over $d_o$ gives
+\begin{equation}
+ U_l(x,y)=\frac{\exp(jkd_0)}{j\lambda d_o}
+ \exp\!\left\{j\frac{k}{2d_o}
+ \left[(x-x_0)^2+(y-y_0)^2\right]\right\},
+ \label{eq:incident_lens}
+\end{equation}
+where $k=2\pi/\lambda$.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.6\linewidth]{fig/Figure_Lens_ImpulseResponse.pdf}
+    \caption{Geometry for the calculation of the impulse response of a lens.}
+    \label{fig:scheme_lens_impulse_response}
+\end{figure}
+The thin lens is represented by its pupil function $P(x,y)$ multiplied by a quadratic phase factor. Thus, immediately behind the lens,
+\begin{equation}
+ U_l'(x,y)=U_l(x,y)\,P(x,y)
+ \exp\!\left[-j\frac{k}{2f}(x^2+y^2)\right].
+ \label{eq:after_lens}
+\end{equation}
+The pupil function includes the finite aperture and, if needed, any amplitude or phase transmission across the lens. 
+
+A further Fresnel propagation over the distance $d_i$ gives the field in the image plane:
+\begin{equation}
+ U_{\delta}(x_0,y_0;x,y)=\frac{\exp(jkd_i)}{j\lambda d_i}
+ \iint_{-\infty}^{\infty} U_l'(x_1,y_1)
+ \exp\!\left\{j\frac{k}{2d_i}
+ \left[(x-x_1)^2+(y-y_1)^2\right]\right\}
+ dx_1\,dy_1 .
+ \label{eq:propagation_after_lens}
+\end{equation}
+
+Substituting Eqs.~\eqref{eq:incident_lens} and \eqref{eq:after_lens} into Eq.~\eqref{eq:propagation_after_lens}, expanding the squared terms, and collecting factors yields
+\begin{align}
+ U_{\delta}(x_0,y_0;x,y)
+ ={}&-\frac{\exp[jk(d_o+d_i)]}{\lambda^2 d_od_i}
+ \textcolor{blue}{\exp\!\left[j\frac{k}{2d_i}(x^2+y^2)\right]}
+ \textcolor{red}{\exp\!\left[j\frac{k}{2d_o}(x_0^2+y_0^2)\right]}
+ \nonumber\\
+ &\times \iint_{-\infty}^{\infty} P(x_1,y_1)
+ \textcolor{magenta}{\exp\!\left[j\frac{k}{2}
+ \left(\frac{1}{d_o}+\frac{1}{d_i}-\frac{1}{f}\right)(x_1^2+y_1^2)\right]}
+ \nonumber\\
+ &\qquad\times
+ \exp\!\left\{-j k\left[
+ \left(\frac{x_0}{d_o}+\frac{x}{d_i}\right)x_1+
+ \left(\frac{y_0}{d_o}+\frac{y}{d_i}\right)y_1
+ \right]\right\}\,dx_1\,dy_1 .
+ \label{eq:general_impulse}
+\end{align}
+Equation~\eqref{eq:general_impulse} is the Fresnel approximation to the impulse response for arbitrary $d_o$, $d_i$, and $f$.
+
+\section{The lens law and removal of quadratic phase factors}
+
+The integral in Eq.~\eqref{eq:general_impulse} contains a \textcolor{magenta}{quadratic phase factor involving the lens-plane coordinates $(x_1,y_1)$}. This factor prevents the integral from being a simple Fourier transform of the pupil. It vanishes when
+\begin{equation}
+ \boxed{\frac{1}{d_o}+\frac{1}{d_i}=\frac{1}{f}.}
+ \label{eq:lens_law}
+\end{equation}
+This is the classical thin-lens law. It is therefore the condition required for the object and image planes to be conjugate planes in this paraxial model.
+
+When Eq.~\eqref{eq:lens_law} holds, after neglecting the constant phase term $\exp[jk(d_o+d_i)]$ and the negative sign, $U_{\delta}$ becomes:
+\begin{align}
+ U_{\delta}(x_0,y_0;x,y)
+ ={}&\frac{1}{\lambda^2 d_od_i}
+ \textcolor{blue}{\exp\!\left[j\frac{k}{2d_i}(x^2+y^2)\right]}
+ \textcolor{red}{\exp\!\left[j\frac{k}{2d_o}(x_0^2+y_0^2)\right]}
+ \nonumber\\
+ &\times\iint_{-\infty}^{\infty}P(x_1,y_1)
+ \exp\!\left\{-j k\left[
+ \left(\frac{x_0}{d_o}+\frac{x}{d_i}\right)x_1+
+ \left(\frac{y_0}{d_o}+\frac{y}{d_i}\right)y_1
+ \right]\right\}\,dx_1\,dy_1 .
+ \label{eq:after_lens_law}
+\end{align}
+
+\textcolor{blue}{The first exponential in Eq.~\eqref{eq:after_lens_law} depends only on image coordinates and it is not involved in the integral of Eq.~\eqref{eq:superposition}. It is a phase factor of unit magnitude and can be omitted when only image intensity is of interest}. If the complex image field itself is required, this phase must be retained (or its effect accounted for in the chosen reference surface).
+
+\textcolor{red}{The second exponential depends on object coordinates. In general it cannot simply be discarded, because it lies inside the superposition integral in Eq.~\eqref{eq:superposition} and can affect the coherent sum}. Nevertheless, when imaging between object and image plane is reached, the object region contributing significantly to a given image point is small. Consequently, the quadratic phase can be approximated by its value at the geometrical object point corresponding to $(x_0,y_0)$. With the signed magnification
+\begin{equation}
+ M=-\frac{d_i}{d_o},
+ \label{eq:magnification}
+\end{equation}
+one may make the replacement
+\begin{equation}
+ \exp\!\left[j\frac{k}{2d_o}(x_0^2+y_0^2)\right]
+ \;\longrightarrow\;
+ \exp\!\left[j\frac{k}{2d_o}
+ \left(\frac{x^2+y^2}{M^2}\right)\right].
+ \label{eq:object_phase_approx}
+\end{equation}
+The resulting factor depends on image coordinates but not on the integration variables $(x_0,y_0)$, so it too can be ignored when considering image intensity. This approximation is appropriate for sufficiently small object regions relative to the lens aperture; it is not guaranteed for arbitrary object sizes or strongly aberrated systems.
+
+After these phase simplifications, the impulse response is
+\begin{equation}
+ h(x_0,y_0;x,y)=
+ \frac{1}{\lambda^2 d_od_i}
+ \iint_{-\infty}^{\infty} P(x_1,y_1)
+ \exp\!\left\{-j k\left[
+ \left(\frac{x_0}{d_o}+\frac{x}{d_i}\right)x_1+
+ \left(\frac{y_0}{d_o}+\frac{y}{d_i}\right)y_1
+ \right]\right\}\,dx_1\,dy_1 .
+ \label{eq:simplified_impulse_1}
+\end{equation}
+Using $M=-d_i/d_o$ and $k=2\pi/\lambda$, this can be written as
+\begin{equation}
+ \boxed{
+ h(x_0,y_0;x,y)=
+ \frac{1}{\lambda^2 d_od_i}
+ \iint_{-\infty}^{\infty}P(x_1,y_1)
+ \exp\!\left\{-j\frac{2\pi}{\lambda d_i}
+ \left[(x-Mx_0)x+(y-My_0)y\right]\right\}
+ dx_1\,dy_1 .}
+ \label{eq:simplified_impulse_2}
+\end{equation}
+
+\section{Interpretation as a Fraunhofer diffraction pattern}
+
+Define the two-dimensional Fourier transform of the pupil function by
+\begin{equation}
+ \mathcal{F}\{P\}(f_x,f_y)=\widetilde{P}(f_x,f_y)=
+ \iint_{-\infty}^{\infty}P(x,y)
+ \exp[-j 2\pi(f_xx+f_yy)]\,dx\,dy .
+ \label{eq:fourier_definition}
+\end{equation}
+Equation~\eqref{eq:simplified_impulse_2} is therefore proportional to the Fourier transform of the lens pupil, evaluated at
+\begin{equation}
+ f_x=\frac{x-Mx_0}{\lambda d_i},\qquad
+ f_y=\frac{y-My_0}{\lambda d_i}.
+ \label{eq:frequency_coordinates}
+\end{equation}
+Thus, we can concisely write:
+\begin{equation}
+ \boxed{
+ h(x_0,y_0;x,y)=
+ \widetilde{P}
+ \left(\frac{x-Mx_0}{\lambda d_i},
+ \frac{y-My_0}{\lambda d_i}\right)},
+ \label{eq:simplified_impulse_3}
+\end{equation}
+In other words, the coherent impulse response is the Fraunhofer diffraction pattern of the pupil, centered on the geometrical image point $(Mx_0,My_0)$. The finite pupil broadens the ideal point response and is the origin of the diffraction blur.
+
+The dependence on $(x-Mx_0,y-My_0)$ shows that the response is not space-invariant because of the coordinate scaling and inversion due to the negative magnification. We will rearrange it in the next section to make it space-invariant.
+\section{Geometrical image and normalized object coordinates}
+
+In geometrical optics, an ideal imaging system produces an inverted, magnified replica of the object. Starting from Eq.~\eqref{eq:superposition} we can introduce normalized object-space coordinates:
+\begin{equation}
+ \widetilde{x}_0=Mx_0,\qquad \widetilde{y}_0=My_0.
+ \label{eq:normalized_coordinates}
+\end{equation}
+Thus, we can write:
+\begin{equation}
+\begin{aligned}
+U_i(x,y)&=\iint
+ U_o(x_0,y_0)h(x_0,y_0;x,y)\,dx_0\,dy_0 = \\
+ &=\iint
+ \frac{1}{|M|}U_o\left(\frac{\widetilde{x}_0}{M},\frac{\widetilde{y}_0}{M}\right)
+ \frac{1}{|M|}h\left(\frac{\widetilde{x}_0}{M},\frac{\widetilde{y}_0}{M};x,y\right)\,d\widetilde{x}_0\,d\widetilde{y}_0 ,
+\end{aligned}
+\end{equation}
+
+where we identify the ideal geometrical image field:
+\begin{equation}
+ U_g(x,y)=\frac{1}{|M|}
+ U_o\!\left(\frac{x}{M},\frac{y}{M}\right),
+ \label{eq:geometrical_image}
+\end{equation}
+and the rescaled impulse response:
+\begin{equation}
+    \widetilde{h}(\widetilde{x}_0,\widetilde{y}_0;x,y)=
+    \frac{1}{|M|}h\left(\frac{\widetilde{x}_0}{M},\frac{\widetilde{y}_0}{M};x,y\right) .
+\end{equation}
+
+% The corresponding ideal impulse response is
+% \begin{equation}
+%  h(x_0,y_0;x,y)\longrightarrow
+%  \frac{1}{|M|}
+%  \delta\!\left(\frac{x}{M}-x_0,
+%  \frac{y}{M}-y_0\right)
+%  \label{eq:geometrical_impulse}
+% \end{equation}
+% in the geometrical-optics limit. Substitution into Eq.~\eqref{eq:superposition} gives Eq.~\eqref{eq:geometrical_image}.
+
+% The impulse response in Eq.~\eqref{eq:simplified_impulse_2} is not, in general, a function only of the differences between the original object and image coordinates, because the geometrical mapping includes inversion and magnification. Introduce normalized object-plane coordinates
+% \begin{equation}
+%  \widetilde{x}_0=Mx_0,\qquad \widetilde{y}_0=My_0.
+%  \label{eq:normalized_coordinates}
+% \end{equation}
+In terms of these coordinates, the impulse response becomes:
+\begin{equation}
+ \boxed{
+ \widetilde h(x-\widetilde{x}_0,y-\widetilde y_0)=
+ \frac{1}{\lambda^2 d_i^2}
+ \widetilde P\left(\frac{x-\widetilde x _0}{\lambda d_i},
+ \frac{y-\widetilde y_0}{\lambda d_i}\right)} .
+ \label{eq:space_invariant_impulse}
+\end{equation}
+This expression depends only on the coordinate differences $x-\widetilde x _0$ and $y-\widetilde y _0$. The normalized system is therefore \textbf{linear and space-invariant}, and its input-output relation can be written as a convolution:
+\begin{equation}
+ \boxed{
+ U_i(x,y)=U_g * \widetilde h=\iint
+ \widetilde h(x-\widetilde x_0,y-\widetilde y_0)
+ U_g(\widetilde x_0,\widetilde y_0)
+ d\widetilde x_0\,d\widetilde y_0}.
+ \label{eq:convolution}
+\end{equation}
+The physical interpretation of Eq.~\eqref{eq:convolution} is one of the most important results of Diffractive Optics: \textit{the image of an object through a lens is given by the geometrical image (i.e. constructed through the Geometrical Optics) convolved with the Fourier Transform of the pupil function of the lens.}
+The impulse response of the lens acts like a blur filter over the geometrical image. We observe that what matter is the physical dimension of the lens aperture, no direct dependence on the focal length is present.
+
+When $\lambda\rightarrow 0$, Eq.\eqref{eq:space_invariant_impulse} approaches a Dirac-delta $\delta(x-\widetilde x _0,y-\widetilde y _0)$ and the image $U_i$ approaches $U_g$, which is the geometrical image.
+
+\section{The Coherent Transfer Function (CTF)}
+Thanks to the simple convolution relation in Eq.\eqref{eq:convolution}, it is possible to move the analysis in the spatial frequency domain. Let:
+\begin{equation}
+    \begin{aligned}
+        & U_g(x,y)\xleftrightarrow{\ \FT\ }\widetilde U _g(\fx,\fy),\\
+        & U_i(x,y)\xleftrightarrow{\ \FT\ }\widetilde U _i(\fx,\fy),
+    \end{aligned}
+\end{equation}
+we can calculate the transfer function of the system, which is the Fourier transform of $\widetilde h$:
+\begin{equation}
+    H(\fx,\fy)=\mathcal{F}\left\{\widetilde h (x,y) \right\}=
+    \mathcal{F}\left\{
+    \frac{1}{\lambda^2d_i^2}\widetilde P\left(\frac{x}{\lambda d_i},
+    \frac{y}{\lambda d_i}\right)\right\} =
+    P\left(-\lambda d_i\fx,
+    -\lambda d_i\fy\right) .
+\end{equation}
+We note that the double application of the direct Fourier operator results in reversing the coordinates of the original function. Moreover, because of the typical symmetry of the pupil functions, we can drop the negative sign and define the Coherent Transfer Function (CTF) as:
+\begin{equation}
+    \boxed{
+    \operatorname{CTF}(\fx,\fy)=P\left(\lambda d_i\fx,
+    \lambda d_i\fy\right).
+    }
+\end{equation}
+The final relation between the Fourier transforms of the geometrical image and the final image is:
+\begin{equation}
+    \boxed{
+    \widetilde U _i(\fx,\fy)=\widetilde U_g(\fx,\fy) \text{CTF}(\fx,\fy).
+    }
+\end{equation}
+This is also a very important relation showing how the aperture of the lens, in the scaled frequency coordinates, is itself the transfer function, thus cutting higher spatial frequencies. As an example, for a circular pupil of radius $R$ the cutoff frequency is $f_c=\frac{R}{\lambda d_i}$. 
+
+To gain a physical interpretation of this, let's consider an on-axis point source. A spherical wave includes a star of $\mathbf{k}$ vectors that propagates forwardly, and the lens can only select a limited cone out of them.
+\section{Circular pupil: the Airy amplitude response}
+
+As an example, consider a uniformly transmitting circular pupil of radius $R$:
+\begin{equation}
+ P(x,y)= \circf\left(\frac{r}{R}\right)=
+ \begin{cases}
+ 1, & r\leq R,\\
+ 0, & r>R,
+ \end{cases}
+ \label{eq:circular_pupil}
+\end{equation}
+where $r=\sqrt{x^2+y^2}$.
+Defining
+\begin{equation}
+ \rho=\sqrt{\fx^2+\fy^2},
+\end{equation}
+we first calculate the Fourier transform:
+\begin{equation}
+    \widetilde P (\rho)=\pi R^2 \jinc(2R\rho),
+\end{equation}
+which is radially symmetric. 
+Then, using Eq.\eqref{eq:space_invariant_impulse} we obtain the impulse response:
+\begin{equation}
+    \widetilde h (r)=\frac{\pi R^2}{\lambda^2 d_i^2} 
+    \jinc\left(\frac{2Rr}{\lambda d_i}\right).
+\end{equation}
+The first zero of this function falls when the argument of the Jinc function is 1.22. Consequently, the corresponding radius is:
+\begin{equation}
+    r_0=1.22\frac{\lambda}{2R}d_i=1.22\frac{\lambda}{D}d_i,
+\end{equation}
+where $D=2R$ is the diameter of the aperture. Considering the central lobe, its Full-Width at Half-Maximum (FWHM) is also given by:
+\begin{equation}
+    \boxed{
+    \Delta r\simeq 1.22\frac{\lambda}{D}d_i
+    },
+\end{equation}
+which corresponds to the width of the spot in the image plane when the source is a spherical wave in the object space.
+
+The CTF is even easier to calculate because it is simply the pupil itself evaluated in scaled frequencies:
+\begin{equation}
+    \operatorname{CTF}(\fx,\fy)=\circf\left(\frac{\lambda d_i \rho}{R}\right).
+\end{equation}
+The cutoff frequency of this function is $f_c=\frac{R}{\lambda d_i}$, which corresponds, under the paraxial prroximation, to the maximum angular frequency the lens can accept. In Fig.\ref{fig:Lens_Coherent} an example is shown.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{fig/Lens_Coherent_IR.pdf} \\[0.5cm]
+    \includegraphics[width=1.0\textwidth]{fig/Lens_CTF.pdf}\\[0.5cm]
+    
+    \caption{Impulse response (first row) and CTF (second row) for a lens with focal length $f$=100mm, radius $R$=12.5mm. $d_o$=$d_i$=2$f$ and $\lambda$=633nm. It is possible to verify that $r_0$=6.18$\mu$m and $f_c$=98.74mm$^{-1}$.
+    }
+    \label{fig:Lens_Coherent}
+\end{figure}
+% \section{Summary and assumptions}
+
+% The main steps in the coherent imaging analysis are:
+% \begin{enumerate}
+%  \item Represent the object field as a continuous superposition of point sources.
+%  \item Propagate each point-source field from the object plane to the lens, multiply by the pupil and the thin-lens quadratic phase, and propagate to the image plane.
+%  \item Impose the lens law $1/d_o+1/d_i=1/f$ to cancel the quadratic phase in the lens coordinates.
+%  \item Under the stated conditions, remove or compensate the remaining object- and image-coordinate quadratic phases.
+%  \item Recognize the resulting impulse response as the Fraunhofer diffraction pattern of the pupil, centered at the geometrical image point.
+%  \item Scale the object coordinates by the signed magnification to express the system as a space-invariant convolution.
+% \end{enumerate}
+
+% The derivation assumes scalar, monochromatic, coherent illumination; paraxial Fresnel propagation; a positive thin lens; and an aberration-free pupil model. The simplified Fourier-transform form additionally relies on the lens law and on the stated treatment of the quadratic phase factors. If the complex field phase is required, rather than image intensity alone, phase factors that are irrelevant to intensity must be retained. Significant aberrations or a large object extent can invalidate the approximations used to obtain the space-invariant form.
+
+% \vspace{1em}
+% \noindent\textbf{Reference.} J. W. Goodman, \emph{Introduction to Fourier Optics}, Chapter 6, Sections 6.3.1--6.3.3 (image formation with monochromatic illumination; impulse response of a positive lens; elimination of quadratic-phase factors).
+
+

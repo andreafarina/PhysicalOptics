@@ -40,8 +40,8 @@ The outgoing-wave Green's function, with the time-harmonic convention adopted he
 \begin{equation}
     G(\rvec,\rvec')=\frac{e^{jkr}}{r},
 \end{equation}
-where $r=|\rvec-\rvec'|$. Constructing the integral solution using Green's theorem leads to the Rayleigh--Sommerfeld formulations, which express the field in a half-space in terms of the field known on a plane.
-\begin{figure}[h]
+where $r=|\rvec-\rvec'|$. Constructing the integral solution using the Green's theorem leads to the Rayleigh--Sommerfeld formulations, which express the field in a half-space in terms of the field known on a plane.
+\begin{figure}[ht]
     \centering
     \includegraphics[width=0.6\linewidth]{fig/geo_diffraction.pdf}
     \caption{Geometry for the diffraction.}
@@ -89,7 +89,7 @@ Since the kernel depends on the transverse coordinates only through the differen
 where $U_0(x,y)=U(x,y,0)$ is the field at the plane $z=0$.
 The convolution is defined over the transverse plane:
 \begin{equation}
-    (U_0*h)(x,y)=\iint U_0(x_1,y_1)h(x-x_1,y-y_1)\,dx_1\,dy_1.
+    (U_0*h_{RS})(x,y)=\iint U_0(x_1,y_1)h_{RS}(x-x_1,y-y_1)\,dx_1\,dy_1.
 \end{equation}
 
 \section{Angular spectrum propagation}
@@ -282,8 +282,8 @@ When $N_F\ll1$ there are no $\pi$ changes in the phase and the propagation enter
 \end{figure}
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{fig/Fresnel_Nf100.pdf} \\[0.5cm]
-    \includegraphics[width=0.8\textwidth]{fig/Fresnel_Nf1.pdf}\\[0.5cm]
+    \includegraphics[width=0.8\textwidth]{fig/Fresnel_Nf100.pdf} \\[0.1cm]
+    \includegraphics[width=0.8\textwidth]{fig/Fresnel_Nf1.pdf}\\[0.1cm]
     \includegraphics[width=0.8\textwidth]{fig/Fresnel_Nf03.pdf}
     \caption{Simulation of Fresnel propagation from a rectangular aperture at different Fresnel numbers. From top to bottom: $N_f=100, 1, 0.3$. Abscissa represents the normalized coordinate $x/L$ where $L$ is the width of the aperture.}
     \label{fig:Fresnel_rect}
